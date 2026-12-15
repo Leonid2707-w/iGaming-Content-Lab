@@ -7,10 +7,10 @@
     "api/index.mjs": { "maxDuration": 60 },
     "api/icl-lead.mjs": { "maxDuration": 15 }
   },
-  "rewrites": [
-    { "source": "/", "destination": "/icl-home.html" },
-    { "source": "/api", "destination": "/api/index" },
-    { "source": "/api/((?!icl-lead(?:/|$)).*)", "destination": "/api/index" },
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  "routes": [
+    { "src": "^/$", "dest": "/icl-home.html" },
+    { "handle": "filesystem" },
+    { "src": "^/api(?:/.*)?$", "dest": "/api/index" },
+    { "src": "^/.*$", "dest": "/index.html" }
   ]
 }
